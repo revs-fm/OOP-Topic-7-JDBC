@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane
+    xmlns:fx="http://javafx.com/fxml/1"
+    xmlns="http://javafx.com/javafx/17"
+    fx:controller="application.Controller"
+    prefWidth="860"
+    prefHeight="500"
+    style="-fx-background-color: #f4f6f9;">
+
+    <!-- ===== LEFT PANEL: Form ===== -->
+    <VBox
+        AnchorPane.topAnchor="20"
+        AnchorPane.leftAnchor="20"
+        AnchorPane.bottomAnchor="20"
+        prefWidth="300"
+        spacing="14"
+        style="-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);">
+
+        <!-- Title -->
+        <Label text="Student Record Management" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;">
+            <font>
+                <Font size="16"/>
+            </font>
+        </Label>
+
+        <Separator/>
+
+        <!-- Name -->
+        <VBox spacing="4">
+            <Label text="Full Name" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+            <TextField
+                fx:id="txtName"
+                promptText="e.g. Juan dela Cruz"
+                style="-fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #dfe6e9; -fx-padding: 8;"/>
+        </VBox>
+
+        <!-- Course -->
+        <VBox spacing="4">
+            <Label text="Course" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+            <TextField
+                fx:id="txtCourse"
+                promptText="e.g. BS Computer Science"
+                style="-fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #dfe6e9; -fx-padding: 8;"/>
+        </VBox>
+
+        <!-- Year Level -->
+        <VBox spacing="4">
+            <Label text="Year Level" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+            <ChoiceBox
+                fx:id="cbYear"
+                maxWidth="Infinity"
+                style="-fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #dfe6e9;"/>
+        </VBox>
+
+        <Separator/>
+
+        <!-- Buttons -->
+        <GridPane hgap="8" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50"/>
+                <ColumnConstraints percentWidth="50"/>
+            </columnConstraints>
+
+            <Button
+                text="Add"
+                onAction="#addStudent"
+                maxWidth="Infinity"
+                GridPane.columnIndex="0"
+                GridPane.rowIndex="0"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-weight: bold; -fx-padding: 9 0 9 0; -fx-cursor: hand;"/>
+
+            <Button
+                text="Update"
+                onAction="#updateStudent"
+                maxWidth="Infinity"
+                GridPane.columnIndex="1"
+                GridPane.rowIndex="0"
+                style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-weight: bold; -fx-padding: 9 0 9 0; -fx-cursor: hand;"/>
+
+            <Button
+                text="Delete"
+                onAction="#deleteStudent"
+                maxWidth="Infinity"
+                GridPane.columnIndex="0"
+                GridPane.rowIndex="1"
+                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-weight: bold; -fx-padding: 9 0 9 0; -fx-cursor: hand;"/>
+
+            <Button
+                text="Clear"
+                onAction="#clearFields"
+                maxWidth="Infinity"
+                GridPane.columnIndex="1"
+                GridPane.rowIndex="1"
+                style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-weight: bold; -fx-padding: 9 0 9 0; -fx-cursor: hand;"/>
+        </GridPane>
+
+    </VBox>
+
+    <!-- ===== RIGHT PANEL: TableView ===== -->
+    <VBox
+        AnchorPane.topAnchor="20"
+        AnchorPane.leftAnchor="340"
+        AnchorPane.rightAnchor="20"
+        AnchorPane.bottomAnchor="20"
+        spacing="10"
+        style="-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);">
+
+        <Label text="Student Records" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;">
+            <font>
+                <Font size="16"/>
+            </font>
+        </Label>
+
+        <Separator/>
+
+        <TableView
+            fx:id="table"
+            VBox.vgrow="ALWAYS"
+            style="-fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #dfe6e9;">
+
+            <columns>
+                <TableColumn
+                    fx:id="colId"
+                    text="ID"
+                    prefWidth="55"
+                    style="-fx-alignment: CENTER;"/>
+                <TableColumn
+                    fx:id="colName"
+                    text="Name"
+                    prefWidth="180"/>
+                <TableColumn
+                    fx:id="colCourse"
+                    text="Course"
+                    prefWidth="180"/>
+                <TableColumn
+                    fx:id="colYear"
+                    text="Year Level"
+                    prefWidth="100"
+                    style="-fx-alignment: CENTER;"/>
+            </columns>
+
+            <placeholder>
+                <Label text="No student records found." style="-fx-text-fill: #b2bec3;"/>
+            </placeholder>
+        </TableView>
+
+    </VBox>
+
+</AnchorPane>
